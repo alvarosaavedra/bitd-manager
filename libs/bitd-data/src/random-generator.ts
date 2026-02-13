@@ -42,8 +42,8 @@ export function generateRandomVice(): Vice {
 
 export function generateRandomActionRatings(
   playbookId: PlaybookType,
-  heritage: Heritage,
-  background: Background
+  _heritage: Heritage,
+  _background: Background
 ): ActionRatingMap {
   const playbook = PLAYBOOKS.find((p) => p.id === playbookId);
   if (!playbook) {

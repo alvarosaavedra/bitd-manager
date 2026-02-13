@@ -12,5 +12,18 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true
   },
-  "references": [{ "path": "./tsconfig.app.json" }]
+  "references": [
+    {
+      "path": "../../libs/storage"
+    },
+    {
+      "path": "../../libs/bitd-data"
+    },
+    {
+      "path": "../../libs/bitd-types"
+    },
+    {
+      "path": "./tsconfig.app.json"
+    }
+  ]
 }

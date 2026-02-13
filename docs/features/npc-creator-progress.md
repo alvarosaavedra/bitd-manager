@@ -139,7 +139,7 @@ Created storage library with LocalStorage CRUD, JSON export/download, and file i
   - [x] Notes section
 - [x] Implement "Random NPC" button
 - [x] Implement save/update functionality
-- [ ] Run lint and typecheck
+- [x] Run lint and typecheck
 
 ### Notes
 
@@ -171,7 +171,7 @@ App created with full character sheet form. Some advanced sections (special abil
 - [x] Implement delete with confirmation
 - [x] Implement export all functionality
 - [x] Implement import functionality
-- [ ] Run lint and typecheck
+- [x] Run lint and typecheck
 
 ### Notes
 
@@ -190,7 +190,7 @@ Created NPC list with search, filter by playbook, delete with confirmation, expo
 - [x] Update `src/remotes.d.ts` - declare new modules
 - [x] Update `src/app/app.tsx` - add routes
 - [x] Update navigation UI
-- [ ] Run lint and typecheck
+- [x] Run lint and typecheck
 
 ### Notes
 

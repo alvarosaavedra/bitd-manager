@@ -9,5 +9,9 @@
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"],
-  "references": [{ "path": "../bitd-types" }, { "path": "../bitd-data" }]
+  "references": [
+    {
+      "path": "../bitd-types"
+    }
+  ]
 }

@@ -34,7 +34,7 @@ export function App({ npcId, onSave }: AppProps) {
     if (npcId) {
       const existing = getNPCById(npcId);
       if (existing) {
-        const { id, createdAt, ...rest } = existing;
+        const { id: _id, createdAt: _createdAt, ...rest } = existing;
         setNpc(rest);
         setIsEditing(true);
       }
@@ -75,7 +75,12 @@ export function App({ npcId, onSave }: AppProps) {
 
   const handleRandomNPC = () => {
     const randomNpc = generateRandomNPC();
-    const { id, createdAt, updatedAt, ...input } = randomNpc;
+    const {
+      id: _id,
+      createdAt: _createdAt,
+      updatedAt: _updatedAt,
+      ...input
+    } = randomNpc;
     setNpc(input);
     setSaved(false);
   };
