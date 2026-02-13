@@ -57,24 +57,30 @@ pnpm build
 ### Lint
 
 ```bash
+# Lint all projects
+pnpm lint
+
 # Lint a specific project
 pnpm exec nx lint host
 pnpm exec nx lint npc-creator
-pnpm exec nx lint npc-list
-
-# Lint all projects
-pnpm exec nx run-many --target=lint --all
 ```
 
 ### Typecheck
 
 ```bash
+# Typecheck all projects
+pnpm typecheck
+
 # Typecheck a specific project
 pnpm exec nx typecheck host
 pnpm exec nx typecheck npc-creator
+```
 
-# Typecheck all projects
-pnpm exec nx run-many --target=typecheck --all
+### Lint + Typecheck
+
+```bash
+# Run both lint and typecheck on all projects
+pnpm check
 ```
 
 ### Testing
@@ -248,7 +254,14 @@ apps/
 
 ## Notes for Agents
 
-- Run `pnpm exec nx lint <project>` and `pnpm exec nx typecheck <project>` after making changes
+**CRITICAL**: Before committing any changes, you MUST:
+
+1. Run `pnpm check` to verify no lint errors or type errors
+2. Fix all warnings and errors before committing
+3. Do not commit if `pnpm check` shows any problems
+
+Other notes:
+
 - Remote apps must be built/running before the host can load them
 - Tailwind CSS is configured - use utility classes for styling
 - No comments in code unless explicitly requested
