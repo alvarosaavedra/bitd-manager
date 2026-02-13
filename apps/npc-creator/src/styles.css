@@ -1,3 +1,63 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-bitd-ink text-bitd-bone;
+  }
+
+  body {
+    @apply font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-bitd-blood text-bitd-bone;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-bitd-night;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-bitd-iron rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-bitd-ash;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-bitd-blood hover:bg-bitd-crimson rounded font-semibold transition-all duration-200 shadow-sm hover:shadow-blood;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-bitd-slate hover:bg-bitd-iron text-bitd-ghost rounded font-semibold transition-colors border border-bitd-iron;
+  }
+
+  .btn-accent {
+    @apply px-4 py-2 bg-bitd-amber hover:bg-bitd-gold text-bitd-ink rounded font-semibold transition-colors shadow-sm hover:shadow-ember;
+  }
+
+  .card {
+    @apply bg-bitd-shadow border border-bitd-slate rounded-lg;
+  }
+
+  .section-title {
+    @apply text-xl font-display font-bold text-bitd-gold border-b border-bitd-slate pb-2 mb-4;
+  }
+
+  .input-field {
+    @apply w-full bg-bitd-ink border border-bitd-slate rounded px-3 py-2 text-bitd-bone placeholder-bitd-ghost/50 focus:border-bitd-amber focus:outline-none focus:ring-1 focus:ring-bitd-amber/30 transition-colors;
+  }
+
+  .input-label {
+    @apply text-sm text-bitd-ghost block mb-1;
+  }
+}
