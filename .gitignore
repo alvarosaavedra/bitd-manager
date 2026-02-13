@@ -1,0 +1,11 @@
+.nx/
+dist/
+**/dist/
+node_modules/
+*.js
+*.d.ts
+*.d.ts.map
+*.tsbuildinfo
+!.eslintrc.js
+!.prettierrc.js
+!eslint.config.mjs
