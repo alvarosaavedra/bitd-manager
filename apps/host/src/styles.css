@@ -54,6 +54,10 @@
   }
 
   .input-field {
-    @apply w-full bg-bitd-night border border-bitd-iron rounded px-3 py-2 text-bitd-bone placeholder-bitd-ash focus:border-bitd-amber focus:outline-none focus:ring-1 focus:ring-bitd-amber/30 transition-colors;
+    @apply w-full bg-bitd-night border border-bitd-iron rounded px-3 py-2 text-bitd-bone placeholder-bitd-ghost/60 focus:border-bitd-amber focus:outline-none focus:ring-1 focus:ring-bitd-amber/30 transition-colors;
+  }
+
+  .input-label {
+    @apply text-sm text-bitd-ghost block mb-1;
   }
 }

@@ -192,7 +192,7 @@ export function App({ npcId, onSave }: AppProps) {
               options={PLAYBOOKS.map((p) => ({ value: p.id, label: p.name }))}
               onChange={(v) => handleChange('playbook', v as PlaybookType)}
             />
-            <p className="text-sm text-bitd-ash mt-2">
+            <p className="text-sm text-bitd-ghost mt-2">
               {PLAYBOOKS.find((p) => p.id === npc.playbook)?.description}
             </p>
           </Section>
@@ -206,9 +206,7 @@ export function App({ npcId, onSave }: AppProps) {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                   {getActionsByAttribute(attr.id).map((action) => (
                     <div key={action.id} className="flex flex-col">
-                      <label className="text-sm text-bitd-ghost mb-1">
-                        {action.name}
-                      </label>
+                      <label className="input-label mb-1">{action.name}</label>
                       <div className="flex items-center space-x-2">
                         <button
                           onClick={() =>
@@ -253,7 +251,7 @@ export function App({ npcId, onSave }: AppProps) {
 
           <Section title="Stress & Trauma">
             <div className="flex items-center space-x-4 mb-4">
-              <label className="text-sm text-bitd-ghost">Stress:</label>
+              <label className="input-label">Stress:</label>
               <div className="flex space-x-1">
                 {[...Array(9)].map((_, i) => (
                   <button
@@ -272,7 +270,7 @@ export function App({ npcId, onSave }: AppProps) {
               </span>
             </div>
             <div>
-              <label className="text-sm text-bitd-ghost block mb-2">
+              <label className="input-label block mb-2">
                 Trauma ({npc.trauma.length}/4):
               </label>
               <div className="flex flex-wrap gap-2">
@@ -317,9 +315,7 @@ export function App({ npcId, onSave }: AppProps) {
           <Section title="Coin & Stash">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-sm text-bitd-ghost block mb-1">
-                  Coin:
-                </label>
+                <label className="input-label">Coin:</label>
                 <input
                   type="number"
                   min="0"
@@ -331,9 +327,7 @@ export function App({ npcId, onSave }: AppProps) {
                 />
               </div>
               <div>
-                <label className="text-sm text-bitd-ghost block mb-1">
-                  Stash:
-                </label>
+                <label className="input-label">Stash:</label>
                 <input
                   type="number"
                   min="0"
@@ -392,7 +386,7 @@ function InputField({
 }) {
   return (
     <div>
-      <label className="text-sm text-bitd-ghost block mb-1">
+      <label className="input-label">
         {label}
         {required && <span className="text-bitd-ember ml-1">*</span>}
       </label>
@@ -422,7 +416,7 @@ function TextArea({
 }) {
   return (
     <div className="mt-4">
-      <label className="text-sm text-bitd-ghost block mb-1">{label}</label>
+      <label className="input-label">{label}</label>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -447,7 +441,7 @@ function SelectField({
 }) {
   return (
     <div className="mb-4">
-      <label className="text-sm text-bitd-ghost block mb-1">{label}</label>
+      <label className="input-label">{label}</label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
