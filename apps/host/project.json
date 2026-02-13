@@ -4,7 +4,7 @@
   "sourceRoot": "apps/host/src",
   "projectType": "application",
   "tags": [],
-  "implicitDependencies": ["remote1", "remote2"],
+  "implicitDependencies": ["npc-creator", "npc-list"],
   "targets": {
     "build": {
       "executor": "@nx/rspack:rspack",

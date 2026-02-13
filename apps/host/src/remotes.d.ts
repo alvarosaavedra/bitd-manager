@@ -1,2 +1,2 @@
-declare module 'remote1/Module';
-declare module 'remote2/Module';
+declare module 'npc-creator/Module';
+declare module 'npc-list/Module';

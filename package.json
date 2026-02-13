@@ -3,8 +3,16 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "build": "nx run-many --target=build --projects=remote1,remote2,host --parallel=1 --skip-nx-cache",
+    "dev": "echo 'Run pnpm dev:remotes in one terminal, then pnpm dev:host in another'",
+    "dev:host": "nx serve host",
+    "dev:remotes": "nx run-many --target=serve --projects=npc-creator,npc-list --parallel=2",
+    "build": "nx run-many --target=build --projects=npc-creator,npc-list,host --parallel=1 --skip-nx-cache",
+    "build:libs": "tsc -p libs/bitd-types/tsconfig.json && tsc -p libs/bitd-data/tsconfig.json && tsc -p libs/storage/tsconfig.json",
     "reset": "nx reset"
+  },
+  "zephyr:dependencies": {
+    "npc-creator": "latest",
+    "npc-list": "latest"
   },
   "private": true,
   "dependencies": {

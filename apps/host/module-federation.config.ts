@@ -12,7 +12,7 @@ const config = {
    * declare module 'my-external-remote';
    *
    */
-  remotes: ['remote1', 'remote2'],
+  remotes: ['npc-creator', 'npc-list'],
 };
 
 export default config;
