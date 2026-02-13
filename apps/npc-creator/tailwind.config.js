@@ -1,8 +1,13 @@
+const { createGlobPatternsForDependencies } = require('@nx/react/tailwind');
 const { join } = require('path');
 
 module.exports = {
   content: [
-    join(__dirname, 'src/**/*!(*.stories|*.spec).{ts,js,jsx,tsx,html}'),
+    join(
+      __dirname,
+      '{src,pages,components,app}/**/*!(*.stories|*.spec).{ts,tsx,html}'
+    ),
+    ...createGlobPatternsForDependencies(__dirname),
   ],
   presets: [require('../../tailwind.preset.js')],
   plugins: [],
