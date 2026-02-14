@@ -9,15 +9,18 @@ import type {
   PlaybookType,
   Vice,
   Trauma,
+  NPCRelation,
+  Item,
 } from '@bitd-manager/bitd-types';
 import { createEmptyNPC } from '@bitd-manager/bitd-types';
 import { HERITAGES } from '@bitd-manager/bitd-data';
 import { BACKGROUNDS } from '@bitd-manager/bitd-data';
-import { PLAYBOOKS } from '@bitd-manager/bitd-data';
+import { PLAYBOOKS, getPlaybookById } from '@bitd-manager/bitd-data';
 import { ATTRIBUTES, getActionsByAttribute } from '@bitd-manager/bitd-data';
 import { VICES } from '@bitd-manager/bitd-data';
 import { TRAUMAS } from '@bitd-manager/bitd-data';
 import { generateRandomNPC } from '@bitd-manager/bitd-data';
+import { getItemsForPlaybook } from '@bitd-manager/bitd-data';
 import { createNPC, updateNPC, getNPCById } from '@bitd-manager/storage';
 
 interface AppProps {
@@ -73,6 +76,87 @@ export function App({ npcId, onSave }: AppProps) {
     setSaved(false);
   };
 
+  const handleAbilityToggle = (abilityId: string) => {
+    setNpc((prev) => {
+      const abilities = prev.specialAbilities.includes(abilityId)
+        ? prev.specialAbilities.filter((a) => a !== abilityId)
+        : [...prev.specialAbilities, abilityId];
+      return { ...prev, specialAbilities: abilities };
+    });
+    setSaved(false);
+  };
+
+  const handleAddFriend = (contactId: string) => {
+    const playbook = getPlaybookById(npc.playbook);
+    const contact = playbook?.npcContacts.find((c) => c.id === contactId);
+    if (!contact) return;
+
+    const newRelation: NPCRelation = {
+      id: `rel_${Date.now()}`,
+      contactId: contact.id,
+      name: contact.name,
+      description: contact.description,
+      type: 'friend',
+    };
+
+    setNpc((prev) => ({
+      ...prev,
+      friends: [...prev.friends, newRelation],
+    }));
+    setSaved(false);
+  };
+
+  const handleAddRival = (contactId: string) => {
+    const playbook = getPlaybookById(npc.playbook);
+    const contact = playbook?.npcContacts.find((c) => c.id === contactId);
+    if (!contact) return;
+
+    const newRelation: NPCRelation = {
+      id: `rel_${Date.now()}`,
+      contactId: contact.id,
+      name: contact.name,
+      description: contact.description,
+      type: 'rival',
+    };
+
+    setNpc((prev) => ({
+      ...prev,
+      rivals: [...prev.rivals, newRelation],
+    }));
+    setSaved(false);
+  };
+
+  const handleRemoveFriend = (relationId: string) => {
+    setNpc((prev) => ({
+      ...prev,
+      friends: prev.friends.filter((f) => f.id !== relationId),
+    }));
+    setSaved(false);
+  };
+
+  const handleRemoveRival = (relationId: string) => {
+    setNpc((prev) => ({
+      ...prev,
+      rivals: prev.rivals.filter((r) => r.id !== relationId),
+    }));
+    setSaved(false);
+  };
+
+  const handleItemToggle = (item: Item) => {
+    setNpc((prev) => {
+      const hasItem = prev.items.some((i) => i.id === item.id);
+      let newItems: Item[];
+      if (hasItem) {
+        newItems = prev.items.filter((i) => i.id !== item.id);
+      } else {
+        newItems = [...prev.items, item];
+      }
+      const newLoadout = newItems.reduce((sum, i) => sum + i.load, 0);
+      return { ...prev, items: newItems, loadout: newLoadout };
+    });
+    setSaved(false);
+  };
+
   const handleRandomNPC = () => {
     const randomNpc = generateRandomNPC();
     const {
@@ -104,6 +188,15 @@ export function App({ npcId, onSave }: AppProps) {
     (sum, r) => sum + r,
     0
   );
+
+  const currentPlaybook = getPlaybookById(npc.playbook);
+  const availableItems = getItemsForPlaybook(npc.playbook);
+  const availableContacts =
+    currentPlaybook?.npcContacts.filter(
+      (c) =>
+        !npc.friends.some((f) => f.contactId === c.id) &&
+        !npc.rivals.some((r) => r.contactId === c.id)
+    ) || [];
 
   return (
     <div className="min-h-screen bg-bitd-ink text-bitd-bone p-6">
@@ -249,6 +342,29 @@ export function App({ npcId, onSave }: AppProps) {
             ))}
           </Section>
 
+          <Section title={`Special Abilities (${npc.specialAbilities.length})`}>
+            {currentPlaybook && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                {currentPlaybook.specialAbilities.map((ability) => (
+                  <button
+                    key={ability.id}
+                    onClick={() => handleAbilityToggle(ability.id)}
+                    className={`p-3 rounded text-left transition-all ${
+                      npc.specialAbilities.includes(ability.id)
+                        ? 'bg-bitd-violet text-bitd-bone border-2 border-bitd-violet'
+                        : 'bg-bitd-slate text-bitd-ghost hover:bg-bitd-iron border-2 border-transparent'
+                    }`}
+                  >
+                    <div className="font-semibold text-sm">{ability.name}</div>
+                    <div className="text-xs mt-1 opacity-80">
+                      {ability.description}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </Section>
+
           <Section title="Stress & Trauma">
             <div className="flex items-center space-x-4 mb-4">
               <label className="input-label">Stress:</label>
@@ -310,6 +426,149 @@ export function App({ npcId, onSave }: AppProps) {
               onChange={(v) => handleChange('vicePurveyor', v)}
               placeholder="Your vice dealer..."
             />
+          </Section>
+
+          <Section title="Friends & Rivals">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h4 className="text-lg font-display font-semibold text-bitd-teal mb-2">
+                  Friends ({npc.friends.length})
+                </h4>
+                <div className="space-y-2 mb-2">
+                  {npc.friends.map((friend) => (
+                    <div
+                      key={friend.id}
+                      className="flex items-center justify-between bg-bitd-teal/20 p-2 rounded"
+                    >
+                      <div>
+                        <span className="font-semibold">{friend.name}</span>
+                        <span className="text-xs text-bitd-ghost ml-2">
+                          {friend.description}
+                        </span>
+                      </div>
+                      <button
+                        onClick={() => handleRemoveFriend(friend.id)}
+                        className="text-bitd-blood hover:text-bitd-ember"
+                      >
+                        X
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                {availableContacts.length > 0 && (
+                  <select
+                    onChange={(e) => {
+                      if (e.target.value) {
+                        handleAddFriend(e.target.value);
+                        e.target.value = '';
+                      }
+                    }}
+                    className="input-field cursor-pointer text-sm"
+                    defaultValue=""
+                  >
+                    <option value="" disabled>
+                      Add friend...
+                    </option>
+                    {availableContacts.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name} - {c.description}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+              <div>
+                <h4 className="text-lg font-display font-semibold text-bitd-ember mb-2">
+                  Rivals ({npc.rivals.length})
+                </h4>
+                <div className="space-y-2 mb-2">
+                  {npc.rivals.map((rival) => (
+                    <div
+                      key={rival.id}
+                      className="flex items-center justify-between bg-bitd-ember/20 p-2 rounded"
+                    >
+                      <div>
+                        <span className="font-semibold">{rival.name}</span>
+                        <span className="text-xs text-bitd-ghost ml-2">
+                          {rival.description}
+                        </span>
+                      </div>
+                      <button
+                        onClick={() => handleRemoveRival(rival.id)}
+                        className="text-bitd-blood hover:text-bitd-ember"
+                      >
+                        X
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                {availableContacts.length > 0 && (
+                  <select
+                    onChange={(e) => {
+                      if (e.target.value) {
+                        handleAddRival(e.target.value);
+                        e.target.value = '';
+                      }
+                    }}
+                    className="input-field cursor-pointer text-sm"
+                    defaultValue=""
+                  >
+                    <option value="" disabled>
+                      Add rival...
+                    </option>
+                    {availableContacts.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name} - {c.description}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+            </div>
+          </Section>
+
+          <Section title={`Items & Loadout (${npc.loadout} load)`}>
+            <div className="mb-4">
+              <span className="text-sm text-bitd-ghost">
+                Base load: {currentPlaybook?.baseLoad || 3} | Current:{' '}
+                {npc.loadout} |
+                {npc.loadout <= 3
+                  ? ' Light'
+                  : npc.loadout <= 5
+                  ? ' Normal'
+                  : npc.loadout <= 6
+                  ? ' Heavy'
+                  : ' Encumbered'}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+              {availableItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => handleItemToggle(item)}
+                  className={`p-2 rounded text-left transition-all ${
+                    npc.items.some((i) => i.id === item.id)
+                      ? 'bg-bitd-gold/20 border border-bitd-gold'
+                      : 'bg-bitd-slate hover:bg-bitd-iron border border-transparent'
+                  }`}
+                >
+                  <div className="flex justify-between items-start">
+                    <span className="font-semibold text-sm">{item.name}</span>
+                    <span className="text-xs text-bitd-ghost">
+                      Load: {item.load}
+                    </span>
+                  </div>
+                  <div className="text-xs text-bitd-ghost mt-1">
+                    {item.description}
+                  </div>
+                  {item.playbookRestriction && (
+                    <div className="text-xs text-bitd-violet mt-1">
+                      {item.playbookRestriction} only
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
           </Section>
 
           <Section title="Coin & Stash">

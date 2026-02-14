@@ -23,3 +23,9 @@ export {
   generateRandomBackgroundDetail,
   generateRandomViceDetail,
 } from './random-generator';
+export {
+  ALL_ITEMS,
+  STANDARD_ITEMS,
+  getItemsForPlaybook,
+  getItemById,
+} from './items';

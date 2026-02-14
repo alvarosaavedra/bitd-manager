@@ -2,22 +2,22 @@
 
 **Status**: Completed
 **Started**: 2026-02-13
-**Last Updated**: 2026-02-13
+**Last Updated**: 2026-02-14
 
 ---
 
 ## Progress Overview
 
-| Step | Task                    | Status      | Notes |
-| ---- | ----------------------- | ----------- | ----- |
-| 1    | Delete old remotes      | Not Started |       |
-| 2    | Create libs/bitd-types  | Not Started |       |
-| 3    | Create libs/bitd-data   | Not Started |       |
-| 4    | Create libs/storage     | Not Started |       |
-| 5    | Create apps/npc-creator | Not Started |       |
-| 6    | Create apps/npc-list    | Not Started |       |
-| 7    | Update apps/host        | Not Started |       |
-| 8    | Final testing           | Not Started |       |
+| Step | Task                    | Status    | Notes |
+| ---- | ----------------------- | --------- | ----- |
+| 1    | Delete old remotes      | Completed |       |
+| 2    | Create libs/bitd-types  | Completed |       |
+| 3    | Create libs/bitd-data   | Completed |       |
+| 4    | Create libs/storage     | Completed |       |
+| 5    | Create apps/npc-creator | Completed |       |
+| 6    | Create apps/npc-list    | Completed |       |
+| 7    | Update apps/host        | Completed |       |
+| 8    | Final testing           | Completed |       |
 
 ---
 
@@ -78,12 +78,13 @@ Created all type definitions for BITD entities. Library structure created manual
 - [x] Create `traumas.ts` - Trauma options
 - [x] Create `names.ts` - Sample names by heritage
 - [x] Create `random-generator.ts` - Random NPC generation logic
+- [x] Create `items.ts` - Equipment items with load values
 - [x] Create `index.ts` - Export all data
 - [x] Run lint and typecheck
 
 ### Notes
 
-Created all game data files with full playbooks (Cutter, Hound, Leech, Lurk, Slide, Spider, Whisper), special abilities, NPC contacts, and random generation functions.
+Created all game data files with full playbooks (Cutter, Hound, Leech, Lurk, Slide, Spider, Whisper), special abilities, NPC contacts, items, and random generation functions.
 
 ---
 
@@ -109,7 +110,7 @@ Created storage library with LocalStorage CRUD, JSON export/download, and file i
 
 ## Step 5: Create apps/npc-creator
 
-**Status**: In Progress
+**Status**: Completed
 
 ### Tasks
 
@@ -124,17 +125,17 @@ Created storage library with LocalStorage CRUD, JSON export/download, and file i
 - [x] Create `src/remote-entry.ts`
 - [x] Create `src/remotes.d.ts`
 - [x] Create `src/app/app.tsx` - Main form component
-- [~] Create form sections: (simplified into main app.tsx)
+- [x] Create form sections:
   - [x] Basic info (name, alias, look)
   - [x] Heritage section
   - [x] Background section
   - [x] Playbook section
   - [x] Action ratings section
-  - [~] Special abilities section (not yet implemented)
+  - [x] Special abilities section
   - [x] Stress & trauma section
   - [x] Vice section
-  - [~] Friends & rivals section (not yet implemented)
-  - [~] Items & loadout section (not yet implemented)
+  - [x] Friends & rivals section
+  - [x] Items & loadout section
   - [x] Coin & stash section
   - [x] Notes section
 - [x] Implement "Random NPC" button
@@ -143,7 +144,7 @@ Created storage library with LocalStorage CRUD, JSON export/download, and file i
 
 ### Notes
 
-App created with full character sheet form. Some advanced sections (special abilities selection, friends/rivals picker, items/loadout) simplified for MVP.
+App created with full character sheet form including all sections. Special abilities are selectable from playbook abilities. Friends/rivals can be added from playbook contacts. Items have load calculations and playbook restrictions.
 
 ---
 
@@ -215,15 +216,15 @@ Updated host with new navigation, routes to NPC creator and list, and dark theme
 
 ### Notes
 
-All apps build successfully. npc-creator builds to 535KB vendor chunk + 227KB shared. npc-list similar. Zephyr deployment works.
+All apps build successfully. All form sections functional with proper data binding.
 
 ---
 
 ## Blockers / Issues
 
-| Date | Issue | Resolution | Status |
-| ---- | ----- | ---------- | ------ |
-|      |       |            |        |
+| Date       | Issue                                | Resolution                                                      | Status   |
+| ---------- | ------------------------------------ | --------------------------------------------------------------- | -------- |
+| 2026-02-14 | TypeScript not finding items exports | Run `tsc -p libs/bitd-data/tsconfig.json` to build declarations | Resolved |
 
 ---
 
@@ -235,3 +236,5 @@ All apps build successfully. npc-creator builds to 535KB vendor chunk + 227KB sh
 | 2026-02-13 | Two separate remotes (creator + list) | Better modularity                  |
 | 2026-02-13 | LocalStorage + JSON export            | Simple, no backend needed          |
 | 2026-02-13 | Full character sheet                  | User preference                    |
+| 2026-02-14 | Items with playbook restrictions      | Match game rules                   |
+| 2026-02-14 | Load calculation from items           | Automatic tracking                 |
