@@ -46,7 +46,7 @@
   }
 
   .card {
-    @apply bg-bitd-shadow border border-bitd-slate rounded-lg;
+    @apply bg-bitd-slate border border-bitd-iron rounded-lg;
   }
 
   .section-title {
@@ -54,7 +54,7 @@
   }
 
   .input-field {
-    @apply w-full bg-bitd-ink border border-bitd-slate rounded px-3 py-2 text-bitd-bone placeholder-bitd-ghost/50 focus:border-bitd-amber focus:outline-none focus:ring-1 focus:ring-bitd-amber/30 transition-colors;
+    @apply w-full bg-bitd-shadow border border-bitd-iron rounded px-3 py-2 text-bitd-bone placeholder-bitd-ghost/50 focus:border-bitd-amber focus:outline-none focus:ring-1 focus:ring-bitd-amber/30 transition-colors;
   }
 
   .input-label {

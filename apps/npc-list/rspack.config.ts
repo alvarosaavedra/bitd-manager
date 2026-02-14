@@ -5,9 +5,11 @@ import baseConfig from './module-federation.config';
 
 const config = { ...baseConfig };
 
+const isProduction = process.env['NODE_ENV'] === 'production';
+
 export default composePlugins(
   withNx(),
   withReact(),
   withModuleFederation(config, { dts: false }),
-  withZephyr()
+  ...(isProduction ? [withZephyr()] : [])
 );
